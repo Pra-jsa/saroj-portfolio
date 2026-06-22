@@ -13,7 +13,7 @@ function ContactForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
+    const subject = encodeURIComponent( 
       form.subject || `Collaboration inquiry from ${form.name}`
     );
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
