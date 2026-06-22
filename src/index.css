@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-ivory font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-wine/40 text-ivory;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-void;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-charcoal-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-wine-deep;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #B33B4D;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-charcoal/50 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .glass-card {
+    @apply bg-gradient-to-b from-charcoal-raised/70 to-charcoal/50 backdrop-blur-xl border border-white/[0.05];
+  }
+
+  .vertical-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .grain-overlay {
+    @apply pointer-events-none fixed inset-0 z-[60] bg-grain opacity-[0.04] mix-blend-overlay;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(242, 234, 230, 0.25);
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
